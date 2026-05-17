@@ -1,0 +1,315 @@
+.back{
+    background-image: url("../images/logbr.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+body.back::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.6);
+    z-index:-1;
+}
+.video-section{
+    position:absolute;
+    left:60px;
+    top:120px;
+    width:360px;
+    height:480px;
+    overflow:hidden;
+
+    border-radius:60% 40% 50% 70% / 60% 50% 70% 40%;
+
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+
+    animation:floatVideo 6s ease-in-out infinite;
+}
+
+.video-bg{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+/*body{*/
+/*    height:100vh;*/
+/*    display:flex;*/
+/*    justify-content:center;*/
+/*    align-items:center;*/
+/*    background:#f3eee7;*/
+
+body{
+    min-height:100vh;
+    background:#f3eee7;
+}
+/*}*/
+.container{
+    width:800px;
+    height:450px;
+    background:#f3eee7;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow:hidden;
+    display:flex;
+    margin: 560px auto 0 auto;
+}
+/* FORMS */
+
+.form{
+    width:50%;
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.form h1{
+    margin-bottom:20px;
+}
+
+
+
+.form input{
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+    transition:0.3s;
+}
+
+.form input:focus{
+    border-color:#8a5a3c;
+    box-shadow:0 0 5px rgba(138,90,60,0.3);
+}
+
+
+.form button{
+    margin-top:15px;
+    padding:12px;
+    background:#8a5a3c;
+    color:#f3eee7;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.form button:hover{
+    background:#6b442c;
+    transform:scale(1.05);
+}
+
+/* IMAGE PANEL */
+
+.image-panel{
+    width:50%;
+    background:url("../images/reg.jpg") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:absolute;
+    right:0;
+    top:0;
+    height:100%;
+    transition:0.6s;
+}
+
+.panel-content{
+    background:rgba(0,0,0,0.3);
+    color:white;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.panel-content button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:#f3eee7;
+    color:#333;
+    cursor:pointer;
+}
+
+/* ANIMATION */
+
+.container.active .image-panel{
+    transform:translateX(-100%);
+}
+
+.container.active .sign-up{
+    opacity:1;
+}
+
+.sign-up{
+    opacity:0;
+    transition:0.6s;
+}
+
+
+
+@keyframes floatVideo{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/*for try w*/
+
+/*.hero-section{*/
+/*    display:flex;*/
+/*    align-items:center;*/
+/*    justify-content:center;*/
+/*    gap:80px;*/
+/*    margin-top:80px;*/
+/*}*/
+
+/*.right-content{*/
+/*    display:flex;*/
+/*    flex-direction:column;*/
+/*    align-items:center;*/
+/*}*/
+
+
+/*.glow-text{*/
+/*    font-family:'Great Vibes', cursive;*/
+/*    font-size:48px;*/
+/*    color:#8a5a3c;*/
+/*    margin-bottom:25px;*/
+/*    text-align:center;*/
+
+/*    text-shadow:*/
+/*            0 0 5px #e6c9b5,*/
+/*            0 0 10px #e6c9b5,*/
+/*            0 0 20px #d4a373;*/
+
+/*    animation:glowMove 3s ease-in-out infinite;*/
+/*}*/
+
+/*@keyframes glowMove{*/
+
+/*    0%{*/
+/*        transform:translateY(0px);*/
+/*    }*/
+
+/*    50%{*/
+/*        transform:translateY(-6px);*/
+/*    }*/
+
+/*    100%{*/
+/*        transform:translateY(0px);*/
+/*    }*/
+
+/*}*/
+.glow-text{
+    position:absolute;
+    left:600px;   /* تحريك لليمين */
+    top:190px;
+    text-align:left;
+}
+
+.glow-text .small{
+    font-family:'Playfair Display', serif;
+    font-size:55px;   /* كان 40 */
+    color:#3a2a20;
+    display:block;
+}
+
+.glow-text .big{
+    font-family:'Great Vibes', cursive;
+    font-size:150px;   /* كان 110 */
+    color:#8a5a3c;
+    line-height:120px;
+    display:block;
+}
+
+
+.navbar{
+    position:fixed;   /* يخليه ثابت */
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+
+    background:#f3eee7;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 40px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+    z-index:1000; /* مهم عشان يضل فوق */
+}
+
+/* اللوقو */
+.logo{
+    color:#6b442c;
+}
+
+/* اللينكات */
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.nav-links a:hover{
+    color:#8a5a3c;
+}
+
+/* الجهة اليمين */
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav-right input{
+    padding:6px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+.nav-right button{
+    padding:6px 10px;
+    background:#8a5a3c;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.nav-right span{
+    cursor:pointer;
+    font-size:18px;
+}

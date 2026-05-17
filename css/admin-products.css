@@ -1,0 +1,231 @@
+:root {
+    --dark-brown: #6f4e37;
+    --medium-brown: #a1887f;
+    --light-brown: #d7ccc8;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --text-main: #4e342e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body {
+    color: var(--text-main);
+    background: url('../images/loginback.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ===== LAYOUT ===== */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar-container {
+    width: 260px;
+    background: linear-gradient(180deg, #6f4e37, #4e342e);
+    color: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05); /* خفيف جداً */
+    backdrop-filter: blur(3px); /* بدل 10px */
+}
+
+/* ===== HEADINGS ===== */
+h1, h3 {
+    color: var(--medium-brown);
+    margin-bottom: 10px;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+    background: var(--glass-bg);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* ===== INPUT GRID ===== */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+@media (max-width: 1024px) {
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+input, select, textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    color: var(--text-main);
+    background: rgba(255,255,255,0.8);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    resize: vertical;
+}
+
+/* ===== BUTTON ===== */
+.btn-add {
+    background: linear-gradient(135deg, #a1887f, #6f4e37);
+    color: white;
+    padding: 12px 40px;
+    border: none;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background: linear-gradient(135deg, #8d6e63, #5d4037);
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: rgba(0,0,0,0.05);
+    color: var(--medium-brown);
+    font-weight: bold;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    color: var(--text-main);
+}
+
+/* ===== ACTION MENU ===== */
+.action-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.action-menu i {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 20px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 130px;
+    z-index: 10;
+}
+
+.menu div {
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+.menu div:hover {
+    background: #f3eee7;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content h3 {
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.9);
+    width: 100%;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    resize: vertical;
+}
+
+.modal-content button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.modal-content button:first-of-type {
+    background: linear-gradient(135deg, #a1887f, #6f4e37);
+    color: white;
+}
+
+.modal-content button:first-of-type:hover {
+    background: linear-gradient(135deg, #8d6e63, #5d4037);
+}
+
+.modal-content button:last-of-type {
+    background: #ddd;
+    color: var(--text-main);
+}
+
+.modal-content button:last-of-type:hover {
+    background: #ccc;
+}

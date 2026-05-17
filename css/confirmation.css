@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-image: url('../images/backg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.confirmation {
+    width: 100%;
+    max-width: 600px;
+    background: linear-gradient(135deg, #6f4e37, #2f1e17);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.confirmation h2 {
+    margin-bottom: 15px;
+    color: #c89b6d;
+}
+
+.confirmation h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.confirmation p {
+    color: #ddd;
+    margin: 6px 0;
+}
+
+.confirmation ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.confirmation ul li {
+    background: rgba(255,255,255,0.1);
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.confirmation button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #c89b6d;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.confirmation button:hover {
+    background: #b8875c;
+    transform: scale(1.03);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

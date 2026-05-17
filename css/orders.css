@@ -1,0 +1,163 @@
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+  linear-gradient(rgba(248,240,233,0.86), rgba(248,240,233,0.86)),
+  url('https://images.unsplash.com/photo-1517705008128-361805f42e86?q=80&w=1400&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+  color:#5f4037;
+}
+
+/* ===== LAYOUT ===== */
+
+.dashboard-container{
+  display:flex;
+  min-height:100vh;
+}
+
+#sidebar-container{
+  width:250px;
+  flex-shrink:0;
+}
+
+.main-content{
+  flex:1;
+  padding:20px;
+}
+
+/* ===== TOP ===== */
+
+.top-bar{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.page-title{
+  text-align:center;
+  font-size:42px;
+  letter-spacing:2px;
+  color:#6d4c41;
+  margin-bottom:25px;
+  font-family:Georgia, serif;
+}
+
+.filter-box{
+  display:flex;
+  gap:10px;
+}
+
+select,
+button{
+  border:none;
+  padding:11px 16px;
+  border-radius:6px;
+  font-size:15px;
+}
+
+select{
+  background:#fff;
+  color:#5f4037;
+  min-width:140px;
+  outline:none;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+button{
+  background:#6d4c41;
+  color:white;
+  cursor:pointer;
+  transition:0.3s ease;
+  font-weight:500;
+}
+
+button:hover{
+  background:#55362f;
+  transform:translateY(-1px);
+}
+
+/* ===== TABLE ===== */
+
+.table-wrapper{
+  width:100%;
+  overflow-x:auto;
+  border-radius:18px;
+  backdrop-filter:blur(4px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:rgba(255,255,255,0.30);
+  min-width:1000px;
+}
+
+thead{
+  background:#6d4c41;
+  color:white;
+}
+
+th{
+  padding:18px 15px;
+  text-align:center;
+}
+
+td{
+  padding:18px 15px;
+  text-align:center;
+  border-bottom:1px solid rgba(109,76,65,0.15);
+}
+
+/* ===== STATUS ===== */
+
+.status{
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:600;
+  display:inline-flex;
+  justify-content:center;
+  min-width:120px;
+}
+
+.pending{ background:#f4c542; color:#5f4037; }
+.processing{ background:#4a90e2; color:white; }
+.delivered{ background:#4caf50; color:white; }
+.cancelled{ background:#c94c4c; color:white; }
+
+/* ===== ACTIONS ===== */
+
+.actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+
+.action-btn{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:none;
+  background:white;
+  cursor:pointer;
+  transition:0.3s;
+  color:#6d4c41;
+}
+
+.action-btn:hover{
+  background:#6d4c41;
+  color:white;
+}

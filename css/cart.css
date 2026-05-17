@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Georgia", serif;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    
+    background-image: url('../images/backg.jpg');
+    /* الخلفية */
+    background-size: cover;       /* تغطي كل الشاشة */
+    background-position: center;  /* تمركز الصورة */
+    background-repeat: no-repeat; /* عدم تكرار الصورة */
+}
+
+
+
+/* Grid للمنتجات */
+.products{
+    /*background-color: #a17d61 ;*/
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 280px));
+    gap:30px;
+    padding:40px;
+    justify-content: flex-start;
+}
+
+/* الكارد */
+.product{
+    background:#eccdb6;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    transition: all 0.3s ease;
+}
+
+.product:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* الصورة */
+.product img{
+    width:100%;
+    height:155px;
+    object-fit:cover;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.product:hover .product-img{
+    transform: scale(1.05);
+}
+
+/* اسم المنتج */
+.product h4{
+    font-size:14px;
+    margin:10px 0;
+}
+
+/* السعر */
+.product-price{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* quantity */
+.quantity{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    background:#efe6dd;
+    border-radius:30px;
+    padding:5px 10px;
+    width:120px;
+    margin:auto;
+}
+
+.quantity button{
+    width:25px;
+    height:25px;
+    border:none;
+    border-radius:50%;
+    background:#5a3e2b;
+    color:white;
+    cursor:pointer;
+    transition: all 0.2s ease;
+}
+
+.quantity button:hover{
+    background:#8b5e3c;
+    transform: scale(1.1);
+}
+
+/* Delete */
+.delete{
+    margin-top:8px;
+    cursor:pointer;
+    font-size:18px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.delete:hover{
+    color: red;
+    transform: scale(1.2);
+}
+
+/* Checkout button */
+.checkout-btn{
+    background-color:#8b5e3c;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    min-width: 220px;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover{
+    background-color: #5a3e2b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+}
+
+.cart-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 30px 40px;
+}
+
+.summary-card {
+    background: #eccdb6;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    min-width: 280px;
+    max-width: 360px;
+    width: 100%;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.summary-row span {
+    color: #5a3e2b;
+    font-size: 18px;
+}
+
+.summary-row strong {
+    color: #8b5e3c;
+    font-size: 28px;
+}
+
+.summary-note {
+    margin-top: 10px;
+    color: #6f5a48;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width:768px){
+    .cart-summary {
+        flex-direction: column;
+        margin: 20px;
+    }
+    .summary-card,
+    .checkout-btn {
+        width: 100%;
+        max-width: 500px;
+    }
+}
+
+/* Responsive */
+@media (max-width:768px){
+    .products{
+        grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    }
+}

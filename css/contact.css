@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* الخلفية */
+    background-image: url('../images/i333.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* طبقة شفافة خفيفة فوق الخلفية */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(255, 245, 235, 0.35);
+    z-index:-1;
+}
+
+/* ===== SECTION ===== */
+.contact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+/* ===== CONTAINER ===== */
+.contact-container {
+    display: flex;
+    gap: 40px;
+
+    /* بيج شفاف */
+    background: rgba(255, 245, 235, 0.75);
+
+    color: #5a3e2b;
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+
+    width: 80%;
+    backdrop-filter: blur(6px);
+}
+
+/* ===== LEFT INFO ===== */
+.contact-info {
+    width: 40%;
+    color: #4a2f20;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.contact-info h2 {
+    color: #8a5a3c;
+}
+
+.info-box {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    gap: 10px;
+    color: #5a3e2b;
+}
+
+/* ===== FORM ===== */
+.contact-form {
+    width: 60%;
+}
+
+.contact-form h2 {
+    color: #7a4d33;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(138, 90, 60, 0.3);
+    outline: none;
+    background: rgba(255, 255, 255, 0.6);
+    transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #8a5a3c;
+    box-shadow: 0 0 8px rgba(138, 90, 60, 0.2);
+}
+
+/* BUTTON */
+.contact-form button {
+    background: #8a5a3c;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #6e442e;
+    transform: translateY(-2px);
+}
+
+/* MESSAGES */
+.success {
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+.error {
+    color: #c62828;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact-container {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+    }
+}
